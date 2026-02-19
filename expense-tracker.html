@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Expense Tracker Card -->
+        <div class="tracker-card">
+            <h1 class="app-title">💰 Expense Tracker</h1>
+            
+            <!-- Balance Section -->
+            <div class="balance-section">
+                <h2>Current Balance</h2>
+                <h1 class="balance" id="balance">$0.00</h1>
+            </div>
+
+            <!-- Income & Expense Summary -->
+            <div class="summary">
+                <div class="summary-item income">
+                    <h3>Income</h3>
+                    <p id="income">$0.00</p>
+                </div>
+                <div class="summary-item expense">
+                    <h3>Expenses</h3>
+                    <p id="expenses">$0.00</p>
+                </div>
+            </div>
+
+            <!-- Add Transaction Form -->
+            <div class="form-section">
+                <h3>Add Transaction</h3>
+                <form id="transactionForm">
+                    <input 
+                        type="text" 
+                        id="description" 
+                        placeholder="Description" 
+                        required
+                        maxlength="100"
+                    />
+                    <input 
+                        type="number" 
+                        id="amount" 
+                        placeholder="Amount" 
+                        step="0.01"
+                        required
+                    />
+                    <select id="type" required>
+                        <option value="">Select Type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                    <input 
+                        type="date" 
+                        id="date" 
+                        required
+                    />
+                    <button type="submit">Add Transaction</button>
+                </form>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="history-section">
+                <h3>Transaction History</h3>
+                <ul class="transaction-list" id="transactionList">
+                    <!-- Transactions will be dynamically added here -->
+                </ul>
+                <div class="empty-state" id="emptyState">
+                    <p>No transactions yet. Add one to get started!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
